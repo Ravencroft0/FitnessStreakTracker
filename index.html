@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Streak Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ Fitness Streak Tracker</h1>
+            <p>Track your daily fitness journey</p>
+        </header>
+
+        <main>
+            <div class="streak-display">
+                <div class="current-streak">
+                    <h2>Current Streak</h2>
+                    <span class="streak-number" id="currentStreak">0</span>
+                    <span class="streak-label">days</span>
+                </div>
+
+                <div class="best-streak">
+                    <h3>Best Streak</h3>
+                    <span class="best-number" id="bestStreak">0</span>
+                    <span class="best-label">days</span>
+                </div>
+            </div>
+
+            <div class="today-section">
+                <h3>Today's Workout</h3>
+                <button id="markCompleteBtn" class="complete-btn">Mark as Complete</button>
+                <p class="last-workout" id="lastWorkout">No workouts yet</p>
+            </div>
+
+            <div class="calendar-section">
+                <h3>This Week</h3>
+                <div class="week-calendar" id="weekCalendar"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
