@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+main {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.streak-display {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.current-streak, .best-streak {
+    text-align: center;
+    flex: 1;
+}
+
+.current-streak {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.best-streak {
+    background: linear-gradient(45deg, #ff9800, #f57c00);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.streak-number, .best-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.streak-label, .best-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.today-section {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.today-section h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.complete-btn {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 15px;
+}
+
+.complete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.complete-btn:active {
+    transform: translateY(0);
+}
+
+.complete-btn.completed {
+    background: linear-gradient(45deg, #888, #666);
+    cursor: not-allowed;
+}
+
+.last-workout {
+    color: #666;
+    font-style: italic;
+}
+
+.calendar-section h3 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.week-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day {
+    background: #f5f5f5;
+    padding: 15px 5px;
+    text-align: center;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.day.completed {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+}
+
+.day.today {
+    border: 2px solid #667eea;
+    background: #e3f2fd;
+}
+
+.day-name {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.day-date {
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .streak-display {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .streak-number, .best-number {
+        font-size: 2.5rem;
+    }
+}
