@@ -40,6 +40,12 @@ class FitnessTracker {
         this.generateWeekCalendar();
         this.saveData();
 
+        // Add celebration animation
+        this.markCompleteBtn.classList.add('celebrating');
+        setTimeout(() => {
+            this.markCompleteBtn.classList.remove('celebrating');
+        }, 600);
+
         // Update button state
         this.markCompleteBtn.textContent = '✓ Completed Today!';
         this.markCompleteBtn.classList.add('completed');

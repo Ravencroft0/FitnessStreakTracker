@@ -1,2 +1,19 @@
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
 .claude
+# Build files
+dist/
+build/
 CLAUDE.md
+
+# Dependencies
+node_modules/
+*.log
