@@ -18,6 +18,8 @@ class FitnessTracker {
         this.markCompleteBtn = document.getElementById('markCompleteBtn');
         this.lastWorkoutEl = document.getElementById('lastWorkout');
         this.weekCalendarEl = document.getElementById('weekCalendar');
+        this.totalDaysEl = document.getElementById('totalDays');
+        this.thisMonthEl = document.getElementById('thisMonth');
     }
 
     bindEvents() {
@@ -79,6 +81,8 @@ class FitnessTracker {
     updateDisplay() {
         this.currentStreakEl.textContent = this.currentStreak;
         this.bestStreakEl.textContent = this.bestStreak;
+        this.totalDaysEl.textContent = this.workoutDates.size;
+        this.thisMonthEl.textContent = this.getThisMonthCount();
 
         if (this.lastWorkoutDate) {
             const lastDate = new Date(this.lastWorkoutDate);
@@ -92,6 +96,19 @@ class FitnessTracker {
             this.markCompleteBtn.classList.add('completed');
             this.markCompleteBtn.disabled = true;
         }
+    }
+
+    getThisMonthCount() {
+        const now = new Date();
+        const currentMonth = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+
+        let count = 0;
+        for (const dateStr of this.workoutDates) {
+            if (dateStr.startsWith(currentMonth)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     generateWeekCalendar() {
