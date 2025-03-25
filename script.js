@@ -59,15 +59,15 @@ class FitnessTracker {
         let streak = 0;
         let checkDate = new Date(today);
 
-        // Check consecutive days backwards from today
-        while (true) {
-            const dateString = this.dateToString(checkDate);
-            if (this.workoutDates.has(dateString)) {
-                streak++;
-                checkDate.setDate(checkDate.getDate() - 1);
-            } else {
-                break;
-            }
+        // If today is not completed, check if yesterday was
+        if (!this.workoutDates.has(this.dateToString(today))) {
+            checkDate.setDate(checkDate.getDate() - 1);
+        }
+
+        // Check consecutive days backwards
+        while (this.workoutDates.has(this.dateToString(checkDate))) {
+            streak++;
+            checkDate.setDate(checkDate.getDate() - 1);
         }
 
         this.currentStreak = streak;
