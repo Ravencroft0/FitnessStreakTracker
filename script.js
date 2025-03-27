@@ -20,12 +20,35 @@ class FitnessTracker {
         this.weekCalendarEl = document.getElementById('weekCalendar');
         this.totalDaysEl = document.getElementById('totalDays');
         this.thisMonthEl = document.getElementById('thisMonth');
+        this.resetBtn = document.getElementById('resetBtn');
     }
 
     bindEvents() {
         this.markCompleteBtn.addEventListener('click', () => {
             this.markTodayComplete();
         });
+
+        this.resetBtn.addEventListener('click', () => {
+            if (confirm('Are you sure? This will delete all your workout data!')) {
+                this.resetAllData();
+            }
+        });
+    }
+
+    resetAllData() {
+        this.currentStreak = 0;
+        this.bestStreak = 0;
+        this.workoutDates = new Set();
+        this.lastWorkoutDate = null;
+
+        localStorage.removeItem('fitnessTrackerData');
+
+        this.markCompleteBtn.textContent = 'Mark as Complete';
+        this.markCompleteBtn.classList.remove('completed');
+        this.markCompleteBtn.disabled = false;
+
+        this.updateDisplay();
+        this.generateWeekCalendar();
     }
 
     markTodayComplete() {
